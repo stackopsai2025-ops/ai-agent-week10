@@ -8,7 +8,7 @@ A tool has two halves:
 import json
 
 from chunks import Chunk
-from db import get_order_for_customer, in_db, list_orders
+from db import get_order_for_customer, in_db, list_orders_for_customer
 from search import retrieve
 from workflow import request_refund
 
@@ -113,7 +113,7 @@ async def run_tool(name: str, arguments: dict, chunks: list[Chunk], customer_id:
             return json.dumps(order)
 
         if name == "list_orders":
-            return json.dumps(await in_db(list_orders, arguments.get("status")))
+            return json.dumps(await in_db(list_orders_for_customer, customer_id, arguments.get("status")))
 
         if name == "search_policy":
             hits = retrieve(arguments["question"], chunks)
